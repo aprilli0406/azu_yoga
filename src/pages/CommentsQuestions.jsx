@@ -158,6 +158,8 @@ export default function CommentsQuestions() {
                   </option>
                   <option>{t("contact.topicGeneral")}</option>
                   <option>{t("contact.topicClasses")}</option>
+                  <option>{t("contact.topicReservation")}</option>
+                  <option>{t("contact.topicCancellation")}</option>
                   <option>{t("contact.topicMembership")}</option>
                   <option>{t("contact.topicFeedback")}</option>
                 </select>

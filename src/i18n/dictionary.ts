@@ -2,7 +2,7 @@ export type Locale = "en" | "fr";
 
 export const dict = {
   en: {
-    nav: { home: "Home", classes: "Classes", schedule: "Schedule", pricing: "Pricing", account: "My Account", contact: "Contact", menu: "Toggle menu" },
+    nav: { home: "Home", classes: "Classes", schedule: "Schedule", pricing: "Pricing", account: "My Account", contact: "FAQs", menu: "Toggle menu" },
     hero: { title: "Azu Yoga & Pilates", subtitle: "Move. Breathe. Restore." },
     home: {
       eyebrow: "Boutique movement studio · Montréal",
@@ -167,7 +167,7 @@ export const dict = {
     },
     contact: {
       eyebrow: "Get in touch",
-      title: "Comments & Questions",
+      title: "FAQs",
       intro: "Have a question about a class, your membership, or your experience at Azu Studio? Send us a note—we would love to hear from you.",
       emailUs: "Email us directly",
       formTitle: "Send us a message",
@@ -181,6 +181,8 @@ export const dict = {
       topicPlaceholder: "Choose a topic",
       topicGeneral: "General question",
       topicClasses: "Classes & schedule",
+      topicReservation: "Class reservation",
+      topicCancellation: "Class cancellation",
       topicMembership: "Membership & pricing",
       topicFeedback: "Comment or feedback",
       messageLabel: "Message",
@@ -218,6 +220,10 @@ export const dict = {
           ],
         },
         {
+          question: "What is the monthly membership cancellation policy?",
+          answer: "Monthly subscriptions may be cancelled at any time. There is no long-term commitment and no cancellation penalty.",
+        },
+        {
           question: "What should I bring to class?",
           answer: "Please bring a bottle of water and your own yoga mat. If you do not have a mat, one is available to rent for $3. Grip socks or regular socks are also required for Mat Pilates and Reformer Pilates.",
         },
@@ -237,7 +243,7 @@ export const dict = {
     },
   },
   fr: {
-    nav: { home: "Accueil", classes: "Cours", schedule: "Horaire", pricing: "Tarifs", account: "Mon Compte", contact: "Contact", menu: "Ouvrir ou fermer le menu" },
+    nav: { home: "Accueil", classes: "Cours", schedule: "Horaire", pricing: "Tarifs", account: "Mon Compte", contact: "FAQ", menu: "Ouvrir ou fermer le menu" },
     hero: { title: "Azu Yoga & Pilates", subtitle: "Bouger. Respirer. Se restaurer." },
     home: {
       eyebrow: "Studio de mouvement boutique · Montréal",
@@ -402,7 +408,7 @@ export const dict = {
     },
     contact: {
       eyebrow: "Nous joindre",
-      title: "Commentaires et questions",
+      title: "FAQ",
       intro: "Vous avez une question sur un cours, votre abonnement ou votre expérience chez Azu Studio? Écrivez-nous, nous serons ravis de vous lire.",
       emailUs: "Écrivez-nous directement",
       formTitle: "Envoyez-nous un message",
@@ -416,6 +422,8 @@ export const dict = {
       topicPlaceholder: "Choisissez un sujet",
       topicGeneral: "Question générale",
       topicClasses: "Cours et horaire",
+      topicReservation: "Réservation de cours",
+      topicCancellation: "Annulation de cours",
       topicMembership: "Abonnement et tarifs",
       topicFeedback: "Commentaire ou suggestion",
       messageLabel: "Message",
@@ -451,6 +459,10 @@ export const dict = {
               text: "Une annulation tardive ou une absence utilisera un cours du forfait.",
             },
           ],
+        },
+        {
+          question: "Quelle est la politique d’annulation de l’abonnement mensuel?",
+          answer: "Les abonnements mensuels peuvent être annulés en tout temps. Il n’y a aucun engagement à long terme ni frais de résiliation.",
         },
         {
           question: "Que dois-je apporter au cours?",
