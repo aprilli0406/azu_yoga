@@ -60,8 +60,8 @@ export default function CommentsQuestions() {
   return (
     <div className="min-h-[calc(100vh-80px)] bg-[#f8f3ef]/95 text-[#302a22]">
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-20">
-        <div className="grid overflow-hidden rounded-[2rem] border border-[#302a22]/10 bg-white shadow-xl shadow-[#302a22]/10 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="relative overflow-hidden bg-[#302a22] px-7 py-10 text-white sm:px-10 sm:py-12">
+        <div className="overflow-hidden rounded-[2rem] border border-[#302a22]/10 bg-white shadow-xl shadow-[#302a22]/10">
+          <div className="relative overflow-hidden bg-[#302a22] px-7 py-10 text-white sm:px-10 sm:py-12 lg:px-14">
             <div
               className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-[#d1b7a7]/20"
               aria-hidden="true"
@@ -107,114 +107,6 @@ export default function CommentsQuestions() {
             </div>
           </div>
 
-          <div className="px-7 py-10 sm:px-10 sm:py-12 lg:px-14">
-            <h2 className="text-2xl font-semibold">{t("contact.formTitle")}</h2>
-            <p className="mt-2 text-sm leading-6 text-[#302a22]/60">
-              {t("contact.formIntro")}
-            </p>
-            <p className="mt-3 inline-flex rounded-full bg-[#f3e6de] px-4 py-2 text-sm font-medium text-[#6f4f43]">
-              {t("contact.responseTime")}
-            </p>
-
-            <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
-              <div className="absolute -left-[9999px]" aria-hidden="true">
-                <label>
-                  Company
-                  <input type="text" name="company" tabIndex={-1} autoComplete="off" />
-                </label>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <label className="text-sm font-medium">
-                  {t("contact.nameLabel")}
-                  <input
-                    className={inputClass}
-                    type="text"
-                    name="name"
-                    autoComplete="name"
-                    placeholder={t("contact.namePlaceholder")}
-                    required
-                  />
-                </label>
-
-                <label className="text-sm font-medium">
-                  {t("contact.emailLabel")}
-                  <input
-                    className={inputClass}
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    placeholder={t("contact.emailPlaceholder")}
-                    required
-                  />
-                </label>
-              </div>
-
-              <label className="block text-sm font-medium">
-                {t("contact.topicLabel")}
-                <select className={inputClass} name="topic" defaultValue="" required>
-                  <option value="" disabled>
-                    {t("contact.topicPlaceholder")}
-                  </option>
-                  <option>{t("contact.topicGeneral")}</option>
-                  <option>{t("contact.topicClasses")}</option>
-                  <option>{t("contact.topicReservation")}</option>
-                  <option>{t("contact.topicCancellation")}</option>
-                  <option>{t("contact.topicMembership")}</option>
-                  <option>{t("contact.topicFeedback")}</option>
-                </select>
-              </label>
-
-              <label className="block text-sm font-medium">
-                {t("contact.messageLabel")}
-                <textarea
-                  className={`${inputClass} min-h-36 resize-y`}
-                  name="message"
-                  placeholder={t("contact.messagePlaceholder")}
-                  required
-                />
-              </label>
-
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#302a22] px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#4a4136] focus:outline-none focus:ring-2 focus:ring-[#806657] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
-              >
-                {status === "submitting" ? t("contact.submitting") : t("contact.submit")}
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path d="m5 12 14-7-4 14-3-6-7-1Z" />
-                </svg>
-              </button>
-
-              <div className="min-h-6" aria-live="polite">
-                {status === "success" && (
-                  <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-                    {t("contact.successMessage")}
-                  </p>
-                )}
-                {status === "error" && (
-                  <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
-                    {t("contact.errorMessage")} {" "}
-                    <a className="underline" href={`mailto:${PUBLIC_CONTACT_EMAIL}`}>
-                      {PUBLIC_CONTACT_EMAIL}
-                    </a>
-                  </p>
-                )}
-                {status === "idle" && (
-                  <p className="text-xs leading-5 text-[#302a22]/55">
-                    {t("contact.formNote")}
-                  </p>
-                )}
-              </div>
-            </form>
-          </div>
         </div>
 
         <div className="mt-16 md:mt-20">
@@ -268,6 +160,115 @@ export default function CommentsQuestions() {
               </details>
             ))}
           </div>
+        </div>
+
+        <div className="mx-auto mt-16 max-w-4xl rounded-[2rem] border border-[#302a22]/10 bg-white px-7 py-10 shadow-xl shadow-[#302a22]/10 sm:px-10 sm:py-12 lg:px-14 md:mt-20">
+          <h2 className="text-2xl font-semibold">{t("contact.formTitle")}</h2>
+          <p className="mt-2 text-sm leading-6 text-[#302a22]/60">
+            {t("contact.formIntro")}
+          </p>
+          <p className="mt-3 inline-flex rounded-full bg-[#f3e6de] px-4 py-2 text-sm font-medium text-[#6f4f43]">
+            {t("contact.responseTime")}
+          </p>
+
+          <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+            <div className="absolute -left-[9999px]" aria-hidden="true">
+              <label>
+                Company
+                <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="text-sm font-medium">
+                {t("contact.nameLabel")}
+                <input
+                  className={inputClass}
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  placeholder={t("contact.namePlaceholder")}
+                  required
+                />
+              </label>
+
+              <label className="text-sm font-medium">
+                {t("contact.emailLabel")}
+                <input
+                  className={inputClass}
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder={t("contact.emailPlaceholder")}
+                  required
+                />
+              </label>
+            </div>
+
+            <label className="block text-sm font-medium">
+              {t("contact.topicLabel")}
+              <select className={inputClass} name="topic" defaultValue="" required>
+                <option value="" disabled>
+                  {t("contact.topicPlaceholder")}
+                </option>
+                <option>{t("contact.topicGeneral")}</option>
+                <option>{t("contact.topicClasses")}</option>
+                <option>{t("contact.topicReservation")}</option>
+                <option>{t("contact.topicCancellation")}</option>
+                <option>{t("contact.topicMembership")}</option>
+                <option>{t("contact.topicFeedback")}</option>
+              </select>
+            </label>
+
+            <label className="block text-sm font-medium">
+              {t("contact.messageLabel")}
+              <textarea
+                className={`${inputClass} min-h-36 resize-y`}
+                name="message"
+                placeholder={t("contact.messagePlaceholder")}
+                required
+              />
+            </label>
+
+            <button
+              type="submit"
+              disabled={status === "submitting"}
+              className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#302a22] px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#4a4136] focus:outline-none focus:ring-2 focus:ring-[#806657] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+            >
+              {status === "submitting" ? t("contact.submitting") : t("contact.submit")}
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="m5 12 14-7-4 14-3-6-7-1Z" />
+              </svg>
+            </button>
+
+            <div className="min-h-6" aria-live="polite">
+              {status === "success" && (
+                <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+                  {t("contact.successMessage")}
+                </p>
+              )}
+              {status === "error" && (
+                <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+                  {t("contact.errorMessage")} {" "}
+                  <a className="underline" href={`mailto:${PUBLIC_CONTACT_EMAIL}`}>
+                    {PUBLIC_CONTACT_EMAIL}
+                  </a>
+                </p>
+              )}
+              {status === "idle" && (
+                <p className="text-xs leading-5 text-[#302a22]/55">
+                  {t("contact.formNote")}
+                </p>
+              )}
+            </div>
+          </form>
         </div>
       </section>
     </div>
