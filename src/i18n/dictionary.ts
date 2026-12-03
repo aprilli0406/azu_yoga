@@ -85,6 +85,7 @@ export const dict = {
       title: "Class schedule",
       intro: "Browse upcoming classes and reserve your place through our current Punchpass schedule.",
       matNotice: "Please bring your own yoga mat for all mat classes. Mat rental is available for $3.",
+      bookingNotice: "Please reserve at least 6 hours before class. Online booking closes 6 hours before the class begins.",
       frameTitle: "Azu Studio class schedule",
     },
     account: {
@@ -321,6 +322,7 @@ export const dict = {
       title: "Horaire des cours",
       intro: "Consultez les prochains cours et réservez votre place dans notre horaire Punchpass actuel.",
       matNotice: "Veuillez apporter votre propre tapis pour tous les cours sur tapis. La location d’un tapis est offerte à 3 $.",
+      bookingNotice: "Veuillez réserver au moins 6 heures avant le cours. Les réservations en ligne ferment 6 heures avant le début du cours.",
       frameTitle: "Horaire des cours d’Azu Studio",
     },
     account: {

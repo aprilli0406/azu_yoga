@@ -18,7 +18,10 @@ export default function Schedule() {
           {t("schedule.matNotice")}
         </p>
 
-        <div className="mt-9 overflow-hidden rounded-[1.75rem] border border-[#302a22]/10 bg-white p-2 shadow-sm sm:p-4">
+        <div className="relative mt-9 overflow-hidden rounded-[1.75rem] border border-[#302a22]/10 bg-white p-2 shadow-sm sm:p-4">
+          <div className="absolute inset-x-4 top-4 z-10 flex min-h-[4.75rem] items-center justify-center rounded-2xl border border-[#806657]/18 bg-white px-5 py-3 text-center text-sm font-semibold leading-6 text-[#5f493e] shadow-sm sm:inset-x-6 sm:top-6">
+            <p>{t("schedule.bookingNotice")}</p>
+          </div>
           <iframe
             name="frame2"
             src="https://app.punchpass.com/org/20290/classes?embed=true&color_theme=light"
