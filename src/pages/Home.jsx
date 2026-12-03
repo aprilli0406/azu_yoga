@@ -24,6 +24,35 @@ export default function Home() {
 
   return (
     <main className="overflow-hidden bg-[#f7f3ef] text-[#302a22]">
+      <section className="relative isolate overflow-hidden bg-gradient-to-r from-[#173d35] via-[#7d2335] to-[#173d35] px-5 py-12 text-white sm:px-6 sm:py-16">
+        <div className="absolute -left-24 -top-32 h-80 w-80 rounded-full bg-[#f6d889]/15 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-36 right-[12%] h-80 w-80 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
+        <span className="absolute left-[4%] top-7 animate-pulse text-3xl text-[#f6d889] sm:text-5xl" aria-hidden="true">✦</span>
+        <span className="absolute right-[6%] top-5 animate-pulse text-2xl text-white/90 sm:text-4xl" aria-hidden="true">❄</span>
+        <span className="absolute bottom-7 left-[46%] animate-pulse text-xl text-[#f6d889]/90 sm:text-3xl" aria-hidden="true">✧</span>
+        <div className="relative mx-auto grid max-w-6xl gap-9 lg:grid-cols-[1fr_20rem] lg:items-center">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#f6d889]/35 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-[#f6d889] backdrop-blur-sm">
+              <span aria-hidden="true">✦</span>
+              {t("home.holidayEyebrow")}
+              <span aria-hidden="true">✦</span>
+            </p>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.025em] sm:text-5xl lg:text-6xl">{t("home.holidayTitle")}</h1>
+            <p className="mt-5 max-w-3xl text-base font-medium leading-7 text-white/78 sm:text-lg">{t("home.holidayOffer")}</p>
+          </div>
+          <div className="rounded-[2rem] border border-[#f6d889]/45 bg-white/10 p-7 text-center shadow-2xl shadow-black/25 ring-4 ring-white/10 backdrop-blur-sm sm:p-8">
+            <p className="text-5xl font-black uppercase tracking-[-0.04em] text-[#f6d889] sm:text-6xl">15%</p>
+            <p className="mt-2 text-sm font-bold uppercase tracking-[0.22em] text-white">{t("home.holidayDiscount")}</p>
+            <Link
+              to="/price"
+              className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#f6d889] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.13em] text-[#173d35] transition hover:bg-white"
+            >
+              {t("home.holidayCta")}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto grid min-h-[calc(100svh-88px)] max-w-[1600px] lg:grid-cols-[0.82fr_1.18fr]">
         <div className="flex items-center px-6 py-16 sm:px-10 lg:px-16 xl:px-24">
           <div className="max-w-xl">

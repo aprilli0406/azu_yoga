@@ -1,16 +1,17 @@
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n/I18nProvider";
 
+const HOLIDAY_DISCOUNT = 0.15;
 const PUNCHPASS_URL = "https://app.punchpass.com/org/20290/passes";
 
 const matPackages = [
   { nameKey: "introMat", classes: 1, price: 9.98 },
   { nameKey: "matDropIn", classes: 1, price: 33 },
-  { nameKey: "mat5", classes: 6, paidClasses: 5, price: 155 },
-  { nameKey: "mat10", classes: 11, paidClasses: 10, price: 249 },
-  { nameKey: "mat20", classes: 21, paidClasses: 20, price: 420 },
-  { nameKey: "mat30", classes: 31, paidClasses: 30, price: 520 },
-  { nameKey: "mat40", classes: 41, paidClasses: 40, price: 585 },
+  { nameKey: "mat5", classes: 6, paidClasses: 5, price: 155, holiday: true },
+  { nameKey: "mat10", classes: 11, paidClasses: 10, price: 249, holiday: true },
+  { nameKey: "mat20", classes: 21, paidClasses: 20, price: 420, holiday: true },
+  { nameKey: "mat30", classes: 31, paidClasses: 30, price: 520, holiday: true },
+  { nameKey: "mat40", classes: 41, paidClasses: 40, price: 585, holiday: true },
   { nameKey: "trial", classes: "unlimited", price: 37 },
   { nameKey: "monthly", classes: "unlimited", price: 110 },
   { nameKey: "monthlyReduced", classes: "unlimited", price: 90 },
@@ -20,11 +21,11 @@ const reformerPackages = [
   { nameKey: "introReformer", classes: 1, price: 25 },
   { nameKey: "reformerDropIn", classes: 1, price: 40 },
   { nameKey: "privateReformer", classes: 1, price: 85 },
-  { nameKey: "privateReformer5", classes: 5, price: 425 },
+  { nameKey: "privateReformer5", classes: 5, price: 425, holiday: true },
   { nameKey: "semiPrivateReformer", classes: 1, price: 50, perPerson: true },
-  { nameKey: "semiPrivateReformer5", classes: 5, price: 250, perPerson: true },
-  { nameKey: "reformer5", classes: 5, price: 190 },
-  { nameKey: "reformer10", classes: 10, price: 340 },
+  { nameKey: "semiPrivateReformer5", classes: 5, price: 250, perPerson: true, holiday: true },
+  { nameKey: "reformer5", classes: 5, price: 190, holiday: true },
+  { nameKey: "reformer10", classes: 10, price: 340, holiday: true },
 ];
 
 export default function Price() {
@@ -66,6 +67,8 @@ export default function Price() {
       const isUnlimited = typeof pkg.classes !== "number";
       const paidClasses = !isUnlimited ? (pkg.paidClasses ?? pkg.classes) : pkg.classes;
       const costPer = isUnlimited ? "—" : formatCAD(pkg.price / paidClasses);
+      const holidayPrice = pkg.price * (1 - HOLIDAY_DISCOUNT);
+      const holidayPerClass = isUnlimited ? "—" : formatCAD(holidayPrice / pkg.classes);
       const priceSuffix = pkg.perPerson ? ` ${t("pricing.perPerson")}` : "";
 
       return (
@@ -73,6 +76,12 @@ export default function Price() {
           <td className="px-4 py-3 font-medium">{renderPackageName(pkg)}</td>
           <td className="px-4 py-3 whitespace-nowrap">{formatCAD(pkg.price)}{priceSuffix}</td>
           <td className="px-4 py-3 whitespace-nowrap">{costPer}{priceSuffix}</td>
+          <td className="whitespace-nowrap bg-[#f1f6ef] px-4 py-3 font-bold text-[#245443]">
+            {pkg.holiday ? <>{formatCAD(holidayPrice)}{priceSuffix}</> : "—"}
+          </td>
+          <td className="whitespace-nowrap bg-[#f1f6ef] px-4 py-3 font-semibold text-[#245443]">
+            {pkg.holiday ? <>{holidayPerClass}{priceSuffix}</> : "—"}
+          </td>
         </tr>
       );
     });
@@ -85,6 +94,8 @@ export default function Price() {
             <th className="px-4 py-4 text-left text-xs uppercase tracking-[0.12em]">{t("pricing.packageColumn")}</th>
             <th className="px-4 py-4 text-left text-xs uppercase tracking-[0.12em]">{t("pricing.regularPriceColumn")}</th>
             <th className="px-4 py-4 text-left text-xs uppercase tracking-[0.12em]">{t(paidColumn)}</th>
+            <th className="bg-[#245443] px-4 py-4 text-left text-xs uppercase tracking-[0.12em] text-[#f6d889]">{t("pricing.holidayPriceColumn")}</th>
+            <th className="bg-[#245443] px-4 py-4 text-left text-xs uppercase tracking-[0.12em] text-[#f6d889]">{t("pricing.holidayClassColumn")}</th>
           </tr>
         </thead>
         <tbody>{renderRows(packages)}</tbody>
@@ -95,10 +106,21 @@ export default function Price() {
   return (
     <main className="min-h-screen bg-[#f7f3ef] px-5 py-14 text-[#302a22] sm:px-6 md:py-20">
       <section className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#806657]">{t("pricing.eyebrow")}</p>
-          <h1 className="mt-5 text-4xl font-light leading-tight sm:text-5xl lg:text-6xl">{t("pricing.title")}</h1>
-          <p className="mt-5 text-base leading-7 text-[#302a22]/65 sm:text-lg">{t("pricing.intro")}</p>
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#173d35] via-[#7d2335] to-[#173d35] px-6 py-10 text-white shadow-xl sm:px-10 sm:py-14 lg:px-14">
+          <span className="absolute left-6 top-5 animate-pulse text-3xl text-[#f6d889]" aria-hidden="true">✦</span>
+          <span className="absolute right-8 top-7 animate-pulse text-2xl text-white/80" aria-hidden="true">❄</span>
+          <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#f6d889]">{t("pricing.holidayEyebrow")}</p>
+              <h1 className="mt-5 text-4xl font-light leading-tight sm:text-5xl lg:text-6xl">{t("pricing.holidayTitle")}</h1>
+              <p className="mt-5 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">{t("pricing.holidayIntro")}</p>
+            </div>
+            <div className="min-w-64 rounded-[1.75rem] border border-[#f6d889]/45 bg-white/10 p-7 text-center shadow-2xl shadow-black/25 backdrop-blur-sm sm:p-8">
+              <span className="block text-6xl font-black tracking-[-0.04em] text-[#f6d889]">15%</span>
+              <span className="mt-2 block text-sm font-bold uppercase tracking-[0.2em]">{t("pricing.holidayDiscount")}</span>
+            </div>
+          </div>
+          <p className="relative mt-8 border-t border-white/15 pt-5 text-xs leading-5 text-white/65">{t("pricing.holidayFinePrint")}</p>
         </div>
       </section>
 
