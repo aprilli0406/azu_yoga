@@ -21,11 +21,11 @@ const reformerPackages = [
   { nameKey: "introReformer", classes: 1, price: 25 },
   { nameKey: "reformerDropIn", classes: 1, price: 40 },
   { nameKey: "privateReformer", classes: 1, price: 85 },
-  { nameKey: "privateReformer5", classes: 5, price: 425, holiday: true },
+  { nameKey: "privateReformer5", classes: 5, price: 425 },
   { nameKey: "semiPrivateReformer", classes: 1, price: 50, perPerson: true },
-  { nameKey: "semiPrivateReformer5", classes: 5, price: 250, perPerson: true, holiday: true },
-  { nameKey: "reformer5", classes: 5, price: 190, holiday: true },
-  { nameKey: "reformer10", classes: 10, price: 340, holiday: true },
+  { nameKey: "semiPrivateReformer5", classes: 5, price: 250, perPerson: true },
+  { nameKey: "reformer5", classes: 5, price: 190 },
+  { nameKey: "reformer10", classes: 10, price: 340 },
 ];
 
 export default function Price() {
@@ -62,7 +62,7 @@ export default function Price() {
     return t(`pricing.packages.${pkg.nameKey}`);
   };
 
-  const renderRows = (packages) =>
+  const renderRows = (packages, showHoliday) =>
     packages.map((pkg, index) => {
       const isUnlimited = typeof pkg.classes !== "number";
       const paidClasses = !isUnlimited ? (pkg.paidClasses ?? pkg.classes) : pkg.classes;
@@ -76,17 +76,21 @@ export default function Price() {
           <td className="px-4 py-3 font-medium">{renderPackageName(pkg)}</td>
           <td className="px-4 py-3 whitespace-nowrap">{formatCAD(pkg.price)}{priceSuffix}</td>
           <td className="px-4 py-3 whitespace-nowrap">{costPer}{priceSuffix}</td>
-          <td className="whitespace-nowrap bg-[#f1f6ef] px-4 py-3 font-bold text-[#245443]">
-            {pkg.holiday ? <>{formatCAD(holidayPrice)}{priceSuffix}</> : "—"}
-          </td>
-          <td className="whitespace-nowrap bg-[#f1f6ef] px-4 py-3 font-semibold text-[#245443]">
-            {pkg.holiday ? <>{holidayPerClass}{priceSuffix}</> : "—"}
-          </td>
+          {showHoliday && (
+            <>
+              <td className="whitespace-nowrap bg-[#f1f6ef] px-4 py-3 font-bold text-[#245443]">
+                {pkg.holiday ? <>{formatCAD(holidayPrice)}{priceSuffix}</> : "—"}
+              </td>
+              <td className="whitespace-nowrap bg-[#f1f6ef] px-4 py-3 font-semibold text-[#245443]">
+                {pkg.holiday ? <>{holidayPerClass}{priceSuffix}</> : "—"}
+              </td>
+            </>
+          )}
         </tr>
       );
     });
 
-  const PricingTable = ({ packages, paidColumn }) => (
+  const PricingTable = ({ packages, paidColumn, showHoliday = false }) => (
     <div className="w-full overflow-x-auto rounded-2xl border border-[#302a22]/10 bg-white shadow-sm">
       <table className="min-w-full">
         <thead className="bg-[#302a22] text-white">
@@ -94,11 +98,15 @@ export default function Price() {
             <th className="px-4 py-4 text-left text-xs uppercase tracking-[0.12em]">{t("pricing.packageColumn")}</th>
             <th className="px-4 py-4 text-left text-xs uppercase tracking-[0.12em]">{t("pricing.regularPriceColumn")}</th>
             <th className="px-4 py-4 text-left text-xs uppercase tracking-[0.12em]">{t(paidColumn)}</th>
-            <th className="bg-[#245443] px-4 py-4 text-left text-xs uppercase tracking-[0.12em] text-[#f6d889]">{t("pricing.holidayPriceColumn")}</th>
-            <th className="bg-[#245443] px-4 py-4 text-left text-xs uppercase tracking-[0.12em] text-[#f6d889]">{t("pricing.holidayClassColumn")}</th>
+            {showHoliday && (
+              <>
+                <th className="bg-[#245443] px-4 py-4 text-left text-xs uppercase tracking-[0.12em] text-[#f6d889]">{t("pricing.holidayPriceColumn")}</th>
+                <th className="bg-[#245443] px-4 py-4 text-left text-xs uppercase tracking-[0.12em] text-[#f6d889]">{t("pricing.holidayClassColumn")}</th>
+              </>
+            )}
           </tr>
         </thead>
-        <tbody>{renderRows(packages)}</tbody>
+        <tbody>{renderRows(packages, showHoliday)}</tbody>
       </table>
     </div>
   );
@@ -131,7 +139,7 @@ export default function Price() {
         </div>
 
         <div className="mt-10">
-          <PricingTable packages={matPackages} paidColumn="pricing.paidClassColumn" />
+          <PricingTable packages={matPackages} paidColumn="pricing.paidClassColumn" showHoliday />
         </div>
 
         <div className="mt-5 rounded-2xl border border-[#302a22]/10 bg-white p-5 sm:p-6">
