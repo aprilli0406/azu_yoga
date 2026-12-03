@@ -21,11 +21,11 @@ const reformerPackages = [
   { nameKey: "introReformer", classes: 1, price: 25 },
   { nameKey: "reformerDropIn", classes: 1, price: 40 },
   { nameKey: "privateReformer", classes: 1, price: 85 },
-  { nameKey: "privateReformer5", classes: 5, price: 425 },
+  { nameKey: "privateReformer5", classes: 5, price: 425, holiday: true },
   { nameKey: "semiPrivateReformer", classes: 1, price: 50, perPerson: true },
-  { nameKey: "semiPrivateReformer5", classes: 5, price: 250, perPerson: true },
-  { nameKey: "reformer5", classes: 5, price: 190 },
-  { nameKey: "reformer10", classes: 10, price: 340 },
+  { nameKey: "semiPrivateReformer5", classes: 5, price: 250, perPerson: true, holiday: true },
+  { nameKey: "reformer5", classes: 5, price: 190, holiday: true },
+  { nameKey: "reformer10", classes: 10, price: 340, holiday: true },
 ];
 
 export default function Price() {
@@ -163,10 +163,11 @@ export default function Price() {
       <section className="mx-auto mt-20 max-w-6xl">
         <div className="text-center">
           <h2 className="text-3xl font-light uppercase tracking-[0.12em] sm:text-4xl">{t("pricing.reformerHeading")}</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-[#302a22]/65">{t("pricing.reformerPromoNote")}</p>
         </div>
 
         <div className="mt-10">
-          <PricingTable packages={reformerPackages} paidColumn="pricing.classPriceColumn" />
+          <PricingTable packages={reformerPackages} paidColumn="pricing.classPriceColumn" showHoliday />
         </div>
 
         <div className="mt-5 rounded-2xl border border-[#302a22]/10 bg-white p-5 sm:p-6">
