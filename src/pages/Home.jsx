@@ -43,9 +43,13 @@ export default function Home() {
           <div className="rounded-[2rem] border border-[#f6d889]/45 bg-white/10 p-7 text-center shadow-2xl shadow-black/25 ring-4 ring-white/10 backdrop-blur-sm sm:p-8">
             <p className="text-5xl font-black uppercase tracking-[-0.04em] text-[#f6d889] sm:text-6xl">15%</p>
             <p className="mt-2 text-sm font-bold uppercase tracking-[0.22em] text-white">{t("home.holidayDiscount")}</p>
+            <div className="mt-5 rounded-xl border border-[#f6d889]/55 bg-[#173d35]/55 px-4 py-3">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">{t("home.holidayCodeLabel")}</span>
+              <code className="mt-1 block text-lg font-black tracking-[0.12em] text-[#f6d889]">NEWYEAR2027</code>
+            </div>
             <Link
               to="/price"
-              className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#f6d889] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.13em] text-[#173d35] transition hover:bg-white"
+              className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#f6d889] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.13em] text-[#173d35] transition hover:bg-white"
             >
               {t("home.holidayCta")}
             </Link>

@@ -126,6 +126,10 @@ export default function Price() {
             <div className="min-w-64 rounded-[1.75rem] border border-[#f6d889]/45 bg-white/10 p-7 text-center shadow-2xl shadow-black/25 backdrop-blur-sm sm:p-8">
               <span className="block text-6xl font-black tracking-[-0.04em] text-[#f6d889]">15%</span>
               <span className="mt-2 block text-sm font-bold uppercase tracking-[0.2em]">{t("pricing.holidayDiscount")}</span>
+              <div className="mt-5 rounded-xl border border-[#f6d889]/55 bg-[#173d35]/55 px-4 py-3">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">{t("pricing.holidayCodeLabel")}</span>
+                <code className="mt-1 block text-lg font-black tracking-[0.12em] text-[#f6d889]">NEWYEAR2027</code>
+              </div>
             </div>
           </div>
           <p className="relative mt-8 border-t border-white/15 pt-5 text-xs leading-5 text-white/65">{t("pricing.holidayFinePrint")}</p>
