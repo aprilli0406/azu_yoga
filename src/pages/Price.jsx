@@ -192,6 +192,12 @@ export default function Price() {
       </section>
 
       <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center">
+        <p className="mb-4 text-center text-sm font-semibold text-[#7a2946] sm:text-base">
+          {t("pricing.promoReminder")} {" "}
+          <code className="rounded-md bg-[#f3e6de] px-2 py-1 font-black tracking-[0.08em] text-[#6f4f43]">
+            NEWYEAR2027
+          </code>
+        </p>
         <a
           href={PUNCHPASS_URL}
           target="_blank"
